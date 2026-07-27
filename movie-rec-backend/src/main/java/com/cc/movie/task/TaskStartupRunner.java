@@ -2,7 +2,6 @@ package com.cc.movie.task;
 
 import com.cc.movie.entity.TaskLog;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -16,10 +15,13 @@ import java.util.Date;
 @Component
 public class TaskStartupRunner implements ApplicationRunner {
 
-    @Autowired
-    private RecommendTask recommendTask;
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    private final RecommendTask recommendTask;
+    private final MongoTemplate mongoTemplate;
+
+    public TaskStartupRunner(RecommendTask recommendTask, MongoTemplate mongoTemplate) {
+        this.recommendTask = recommendTask;
+        this.mongoTemplate = mongoTemplate;
+    }
 
     @Override
     public void run(ApplicationArguments args) {

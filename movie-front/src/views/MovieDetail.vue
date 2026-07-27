@@ -44,6 +44,9 @@
                     <span class="score-label">个性匹配</span>
                   </span>
                 </div>
+                <el-button size="large" class="ai-ask-btn" @click="openRagAssistant">
+                  问问 AI
+                </el-button>
               </div>
               <div class="meta-data">
                 <el-tag type="danger" effect="dark" round class="meta-tag" v-if="movieInfo.issue">{{ movieInfo.issue.substring(0, 4) }}</el-tag>
@@ -198,6 +201,18 @@ const handlePlay = () => {
 }
 
 // 获取电影详情及关联数据 (主入口)
+const openRagAssistant = () => {
+  if (!movieInfo.value) return
+
+  router.push({
+    path: '/rag',
+    query: {
+      movieId: movieInfo.value.mid,
+      question: `请结合片库内容介绍一下《${movieInfo.value.name}》，并推荐几部相似电影`
+    }
+  })
+}
+
 const fetchDetailData = (mid) => {
   loading.value = true
   request.get(`/movie/info/${mid}`).then(res => {
@@ -746,5 +761,16 @@ onMounted(() => {
 
 .main-play-btn:active {
   transform: scale(0.98); /* 点击时微缩反馈 */
+}
+.ai-ask-btn {
+  margin-left: 12px;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ai-ask-btn:hover {
+  background-color: rgba(229, 9, 20, 0.18) !important;
+  border-color: rgba(229, 9, 20, 0.6) !important;
 }
 </style>

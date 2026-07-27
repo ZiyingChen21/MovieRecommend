@@ -1,0 +1,17 @@
+ # 3. ElasticSearch (搜索服务器)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.4
+    container_name: rec-elasticsearch
+    environment:
+      - "node.name=es-node"
+      - "network.host=0.0.0.0"
+      - "discovery.type=single-node"
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+      - "xpack.security.enabled=false"
+      - "xpack.security.http.ssl.enabled=false"
+      - "xpack.security.transport.ssl.enabled=false"
+    ports:
+      - "9200:9200" 
+      - "9300:9300" # ES transport port, kept only for compatibility with existing tooling
+    networks:
+      - rec-network

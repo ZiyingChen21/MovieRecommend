@@ -12,7 +12,11 @@
         </el-menu-item>
         <el-menu-item index="2">
           <el-icon><VideoCamera /></el-icon>
-          <span>高分电影</span>
+          <span>电影库</span>
+        </el-menu-item>
+        <el-menu-item index="3" @click="$router.push('/rag')">
+          <el-icon><ChatDotRound /></el-icon>
+          <span>Movie 助手</span>
         </el-menu-item>
       </el-menu>
     </el-aside>
@@ -108,7 +112,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { HomeFilled, VideoCamera, DataLine, ArrowLeft } from '@element-plus/icons-vue'
+import { HomeFilled, VideoCamera, ChatDotRound, DataLine, ArrowLeft } from '@element-plus/icons-vue'
 import request from '../utils/request'
 import defaultPosterImg from '/src/assets/default_poster.jpg'
 

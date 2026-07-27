@@ -2,7 +2,6 @@ package com.cc.movie.service.impl;
 
 import com.cc.movie.entity.Movie;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
@@ -17,8 +16,11 @@ import java.util.Map;
 @Service
 public class TmdbSyncService {
 
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    private final MongoTemplate mongoTemplate;
+
+    public TmdbSyncService(MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
 
     // TMDB API Key
     private static final String TMDB_API_KEY = "aa3ca2f0361eee4f67d0664cc909659f";

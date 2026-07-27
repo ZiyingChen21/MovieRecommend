@@ -6,7 +6,6 @@ import com.cc.movie.entity.Recommendation;
 import com.cc.movie.service.MovieService;
 import com.cc.movie.service.SearchService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,11 +20,14 @@ import java.util.stream.Collectors;
 @RequestMapping("/search")
 public class SearchController {
 
-    @Autowired
-    private SearchService searchService;
+    private final SearchService searchService;
 
-    @Autowired
-    private MovieService movieService;
+    private final MovieService movieService;
+
+    public SearchController(SearchService searchService, MovieService movieService) {
+        this.searchService = searchService;
+        this.movieService = movieService;
+    }
 
     /**
      * 前端搜索调用的接口

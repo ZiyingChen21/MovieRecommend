@@ -6,7 +6,6 @@ import com.cc.movie.entity.request.MovieRatingRequest;
 import com.cc.movie.service.RatingService;
 import com.cc.movie.utils.UserHolder;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,8 +13,11 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/rating")
 public class RatingController {
-    @Autowired
-    private RatingService ratingService;
+    private final RatingService ratingService;
+
+    public RatingController(RatingService ratingService) {
+        this.ratingService = ratingService;
+    }
 
     @PostMapping("/add")
     public R<String> rateMovie(@Validated @RequestBody MovieRatingRequest request) {

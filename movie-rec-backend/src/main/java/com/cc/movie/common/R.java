@@ -14,17 +14,17 @@ public class R<T> {
 
     private T data; //数据
 
-    private Map map = new HashMap(); //动态数据
+    private Map<String, Object> map = new HashMap<>(); //动态数据
 
     public static <T> R<T> success(T object) {
-        R<T> r = new R<T>();
+        R<T> r = new R<>();
         r.data = object;
         r.code = 1;
         return r;
     }
 
     public static <T> R<T> error(String msg) {
-        R r = new R();
+        R<T> r = new R<>();
         r.msg = msg;
         r.code = 0;
         return r;

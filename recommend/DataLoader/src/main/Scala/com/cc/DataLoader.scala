@@ -40,9 +40,9 @@ case class Tag(uid: Int, mid: Int, tag: String, timestamp: Int)
 
 //将 mongoDB 和 ES 的配置封装成样例类 uri-mongoDB的连接 db-数据库
 case class MongoConfig(uri: String, db: String)
-//httpHosts：连接ES主机列表 逗号分割，接受请求的端口9200， transportHosts:transport 主机列表，集群做彼此内部之间的传输
+//httpHosts: ES HTTP hosts, index: ES8 index name
 // index 需要操作的索引 clustername默认elasticsearch
-case class ESConfig(httpHosts:String, transportHosts: String, index: String, clustername: String)
+case class ESConfig(httpHosts: String, index: String)
 
 object DataLoader {
   val MOVIE_DATA_PATH = "D:\\gitClone\\MovieRecommend\\recommend\\DataLoader\\src\\main\\resources\\movies.csv"
@@ -53,7 +53,6 @@ object DataLoader {
   val MONGODB_MOVIE_COLLECTION = "Movie"
   val MONGODB_RATING_COLLECTION = "Rating"
   val MONGODB_TAG_COLLECTION = "Tag"
-  val ES_MOVIE_INDEX = "movie"
 
   def main(args: Array[String]): Unit = {
     //定义常量
@@ -63,9 +62,7 @@ object DataLoader {
       "mongo.uri" -> "mongodb://localhost:27017/recommend",
       "mongo.db" -> "recommend",
       "es.httpHosts" -> "localhost:9200",
-      "es.transportHosts" -> "localhost:9300",
-      "es.index" -> "recommend",
-      "es.cluster.name" -> "elasticsearch"
+      "es.index" -> "recommend"
     )
     //创建一个 sparkconfig
     val sparkConf = new SparkConf().setMaster(config("spark.cores")).setAppName("DataLoader")
@@ -144,7 +141,7 @@ object DataLoader {
 
     val movieWithTagsDF = movieDF.join(newTag, Seq("mid"), "left")
 
-    implicit val esConfig = ESConfig(config("es.httpHosts"), config("es.transportHosts"), config("es.index"), config("es.cluster.name"))
+    implicit val esConfig = ESConfig(config("es.httpHosts"), config("es.index"))
     //将数据存到ES
     storeDataToES(movieWithTagsDF)
 
@@ -200,6 +197,6 @@ object DataLoader {
         .option("es.nodes.wan.only", "true")
         .mode("overwrite")
         .format("org.elasticsearch.spark.sql")
-        .save(esConfig.index + "/" + ES_MOVIE_INDEX)
+        .save(esConfig.index)
     }
 }

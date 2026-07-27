@@ -28,7 +28,7 @@ public class EsMovie {
 
     //导演字段
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart")
-    private String director;
+    private String directors;
 
     //演员字段
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart")

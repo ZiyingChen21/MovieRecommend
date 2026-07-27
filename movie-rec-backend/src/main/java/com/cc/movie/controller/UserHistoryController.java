@@ -5,7 +5,6 @@ import com.cc.movie.entity.Movie;
 import com.cc.movie.service.UserHistoryService;
 import com.cc.movie.utils.UserHolder;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,8 +14,11 @@ import java.util.List;
 @RequestMapping("/user/history")
 public class UserHistoryController {
 
-    @Autowired
-    UserHistoryService historyService;
+    private final UserHistoryService historyService;
+
+    public UserHistoryController(UserHistoryService historyService) {
+        this.historyService = historyService;
+    }
 
     // 获取历史列表
     @GetMapping("/list")

@@ -3,7 +3,6 @@ package com.cc.movie.service.impl;
 import com.cc.movie.entity.Movie;
 import com.cc.movie.service.MovieService;
 import com.cc.movie.service.UserHistoryService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -12,11 +11,14 @@ import java.util.stream.Collectors;
 
 @Service
 public class UserHistoryServiceImpl implements UserHistoryService {
-    @Autowired
-    private StringRedisTemplate redisTemplate;
+    private final StringRedisTemplate redisTemplate;
 
-    @Autowired
-    private MovieService movieService; // 用于根据 ID 查电影详情
+    private final MovieService movieService; // 用于根据 ID 查电影详情
+
+    public UserHistoryServiceImpl(StringRedisTemplate redisTemplate, MovieService movieService) {
+        this.redisTemplate = redisTemplate;
+        this.movieService = movieService;
+    }
 
     private static final String HISTORY_KEY_PREFIX = "user:history:";
     @Override

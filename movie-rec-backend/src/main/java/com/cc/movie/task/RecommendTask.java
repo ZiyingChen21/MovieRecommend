@@ -2,7 +2,6 @@ package com.cc.movie.task;
 
 import com.cc.movie.entity.TaskLog;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
@@ -22,11 +21,14 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 @Component
 public class RecommendTask {
-    @Autowired
-    private StringRedisTemplate redisTemplate;
+    private final StringRedisTemplate redisTemplate;
 
-    @Autowired
-    private MongoTemplate mongoTemplate; // 注入 MongoTemplate 记录时间
+    private final MongoTemplate mongoTemplate; // 注入 MongoTemplate 记录时间
+
+    public RecommendTask(StringRedisTemplate redisTemplate, MongoTemplate mongoTemplate) {
+        this.redisTemplate = redisTemplate;
+        this.mongoTemplate = mongoTemplate;
+    }
 
     public static final String DAILY_TASK = "DAILY_REC";
     public static final String MONTHLY_TASK = "MONTHLY_PARAM";

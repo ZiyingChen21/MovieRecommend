@@ -1,0 +1,13 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "D:\\tool\\env\\jdk\\jdk1.8",
+        "PATH": "D:\\tool\\env\\jdk\\jdk1.8\\bin;${env:PATH}"
+    },
+    "maven.terminal.customEnv": [
+        {
+            "environmentVariable": "JAVA_HOME",
+            "value": "D:\\tool\\env\\jdk\\jdk1.8"
+        }
+    ]
+}

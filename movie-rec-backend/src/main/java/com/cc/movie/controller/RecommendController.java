@@ -7,7 +7,6 @@ import com.cc.movie.service.MovieService;
 import com.cc.movie.service.RecommendationService;
 import com.cc.movie.utils.UserHolder;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,8 +18,11 @@ import java.util.*;
 @RestController
 @RequestMapping("/recommend")
 public class RecommendController {
-    @Autowired
-    private RecommendationService recommendationService;
+    private final RecommendationService recommendationService;
+
+    public RecommendController(RecommendationService recommendationService) {
+        this.recommendationService = recommendationService;
+    }
 
     @GetMapping("/feed")
     public R<List<Movie>> getFeedRecommendation(@RequestParam(defaultValue = "Action") String prefGenre) {

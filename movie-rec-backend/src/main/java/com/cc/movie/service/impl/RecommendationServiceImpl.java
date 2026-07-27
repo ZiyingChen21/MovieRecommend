@@ -6,7 +6,6 @@ import com.cc.movie.entity.Movie;
 import com.cc.movie.entity.Recommendation;
 import com.cc.movie.service.MovieService;
 import com.cc.movie.service.RecommendationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -18,11 +17,14 @@ import java.util.stream.Collectors;
 
 @Service
 public class RecommendationServiceImpl implements RecommendationService {
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    private final MongoTemplate mongoTemplate;
 
-    @Autowired
-    private MovieService movieService;
+    private final MovieService movieService;
+
+    public RecommendationServiceImpl(MongoTemplate mongoTemplate, MovieService movieService) {
+        this.mongoTemplate = mongoTemplate;
+        this.movieService = movieService;
+    }
 
     //实时推荐  根据 field 字段
     @Override
