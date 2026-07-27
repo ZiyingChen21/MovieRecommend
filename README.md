@@ -50,7 +50,7 @@ MovieRecommend/
 * JDK 1.8+ & Scala 2.11+
 * Redis (默认端口: 6379)
 * MongoDB (默认端口: 27017)
-* Kafka & Zookeeper (实时推荐模块需要)
+* Kafka (实时推荐模块需要)
 * Hadoop / Spark 运行环境配置完毕 (SPARK_HOME)
 * (可选) Install DockerDesktop -> VSCode -> Terminal -> docker-compose up -d (根据 docker-compose.yml 文件拉取镜像并启动所有服务（后台运行）)
 
@@ -80,7 +80,7 @@ npm run serve
 ```
 
 ## 🗺️ 后续演进路线 (Roadmap)
-- [ ] **大模型智能观影助手 (RAG 架构)：** 未来若将大语言模型 (LLM) 与向量数据库引入系统也是一个极其不错的选择。结合现有用户画像与离线特征，可构建基于检索增强生成 (RAG) 的对话式精准荐片助手。
+- [√] **大模型智能观影助手 (RAG 架构)：** 未来若将大语言模型 (LLM) 与向量数据库引入系统也是一个极其不错的选择。结合现有用户画像与离线特征，可构建基于检索增强生成 (RAG) 的对话式精准荐片助手。
 - [ ] **V2.0 极限高可用升级：** 针对未来潜在的千万级瞬时突发流量，计划在现有 Redis 缓存基础上，进一步落地细粒度的布隆过滤器 (防穿透)、动态 TTL 抖动 (防雪崩) 与 Redis 互斥自旋锁 (防击穿) 机制。
 - [ ] **系统可观测性与降级机制：** 未来考虑完善接口级别的监控统计，并引入限流与熔断降级策略，全方位保障后端服务在极端并发下的绝对稳定。
 
@@ -113,5 +113,6 @@ npm run serve
 <img width="2541" height="1264" alt="image" src="https://github.com/user-attachments/assets/2e10b492-8b09-4ce3-9b06-c625631a2801" />
 **step 9：电影库**
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/8fe0661f-a8c8-47be-9b74-082d3204185e" /> 
-
+**RAG**
+<img width="2559" height="1398" alt="image" src="https://github.com/user-attachments/assets/3ec3ad06-a586-46c9-aff5-541df06c1df4" />
 
