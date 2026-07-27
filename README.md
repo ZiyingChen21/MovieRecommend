@@ -115,4 +115,5 @@ npm run serve
 <img width="2560" height="1399" alt="image" src="https://github.com/user-attachments/assets/8fe0661f-a8c8-47be-9b74-082d3204185e" /> 
 **RAG**
 <img width="2559" height="1398" alt="image" src="https://github.com/user-attachments/assets/3ec3ad06-a586-46c9-aff5-541df06c1df4" />
+<img width="2535" height="1398" alt="image" src="https://github.com/user-attachments/assets/49b03e01-310c-47e9-a6b4-0261165a026f" />
 
